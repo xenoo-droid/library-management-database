@@ -1,0 +1,27 @@
+digraph ERD {
+  graph [rankdir=LR, splines=ortho, nodesep=0.55, ranksep=0.85, pad=0.3];
+  node [shape=plain, fontname="Arial"];
+  edge [fontname="Arial", fontsize=10, arrowsize=0.8];
+  "kategori_buku" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F2F2F2"><B>kategori_buku</B></TD></TR><TR><TD ALIGN="LEFT">PK id_kategori_buku</TD></TR><TR><TD ALIGN="LEFT">nama_kategori</TD></TR></TABLE>>];
+  "buku" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F2F2F2"><B>buku</B></TD></TR><TR><TD ALIGN="LEFT">PK id_buku</TD></TR><TR><TD ALIGN="LEFT">judul</TD></TR><TR><TD ALIGN="LEFT">pengarang</TD></TR><TR><TD ALIGN="LEFT">penerbit</TD></TR><TR><TD ALIGN="LEFT">tahun_terbit</TD></TR><TR><TD ALIGN="LEFT">FK id_kategori_buku</TD></TR></TABLE>>];
+  "cabang" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F2F2F2"><B>cabang</B></TD></TR><TR><TD ALIGN="LEFT">PK id_cabang</TD></TR><TR><TD ALIGN="LEFT">nama_cabang</TD></TR><TR><TD ALIGN="LEFT">alamat</TD></TR></TABLE>>];
+  "eksemplar" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F2F2F2"><B>eksemplar</B></TD></TR><TR><TD ALIGN="LEFT">PK id_eksemplar</TD></TR><TR><TD ALIGN="LEFT">FK id_buku</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR></TABLE>>];
+  "cabang_buku" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F2F2F2"><B>cabang_buku</B></TD></TR><TR><TD ALIGN="LEFT">PK id_cabang_buku</TD></TR><TR><TD ALIGN="LEFT">FK id_cabang</TD></TR><TR><TD ALIGN="LEFT">FK id_eksemplar</TD></TR><TR><TD ALIGN="LEFT">FK id_buku</TD></TR></TABLE>>];
+  "rak" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F2F2F2"><B>rak</B></TD></TR><TR><TD ALIGN="LEFT">PK kode_rak</TD></TR><TR><TD ALIGN="LEFT">nomor_rak</TD></TR><TR><TD ALIGN="LEFT">lokasi_rak</TD></TR></TABLE>>];
+  "rak_penempatan_buku" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F2F2F2"><B>rak_penempatan_buku</B></TD></TR><TR><TD ALIGN="LEFT">PK/FK kode_rak</TD></TR><TR><TD ALIGN="LEFT">PK/FK id_eksemplar</TD></TR></TABLE>>];
+  "member" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F2F2F2"><B>member</B></TD></TR><TR><TD ALIGN="LEFT">PK id_member</TD></TR><TR><TD ALIGN="LEFT">nama</TD></TR><TR><TD ALIGN="LEFT">no_hp</TD></TR><TR><TD ALIGN="LEFT">email</TD></TR><TR><TD ALIGN="LEFT">status_akun</TD></TR><TR><TD ALIGN="LEFT">total_buku_dipinjam</TD></TR><TR><TD ALIGN="LEFT">alamat</TD></TR></TABLE>>];
+  "petugas" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F2F2F2"><B>petugas</B></TD></TR><TR><TD ALIGN="LEFT">PK id_petugas</TD></TR><TR><TD ALIGN="LEFT">nama</TD></TR></TABLE>>];
+  "peminjaman" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F2F2F2"><B>peminjaman</B></TD></TR><TR><TD ALIGN="LEFT">PK id_pinjam</TD></TR><TR><TD ALIGN="LEFT">FK id_member</TD></TR><TR><TD ALIGN="LEFT">FK id_petugas</TD></TR><TR><TD ALIGN="LEFT">tanggal_pinjam</TD></TR><TR><TD ALIGN="LEFT">jatuh_tempo</TD></TR><TR><TD ALIGN="LEFT">tanggal_kembali</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR><TR><TD ALIGN="LEFT">FK id_eksemplar</TD></TR></TABLE>>];
+  "denda" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F2F2F2"><B>denda</B></TD></TR><TR><TD ALIGN="LEFT">PK id_denda</TD></TR><TR><TD ALIGN="LEFT">FK id_pinjam</TD></TR><TR><TD ALIGN="LEFT">jenis_pelanggaran</TD></TR><TR><TD ALIGN="LEFT">jumlah_denda</TD></TR><TR><TD ALIGN="LEFT">status_denda</TD></TR></TABLE>>];
+  "kategori_buku" -> "buku" [label=" 1:N memiliki", arrowhead=crow, arrowtail=none];
+  "buku" -> "eksemplar" [label=" 1:N memiliki", arrowhead=crow, arrowtail=none];
+  "cabang" -> "cabang_buku" [label=" 1:N menyimpan", arrowhead=crow, arrowtail=none];
+  "eksemplar" -> "cabang_buku" [label=" 1:N dicatat", arrowhead=crow, arrowtail=none];
+  "buku" -> "cabang_buku" [label=" 1:N tersedia di", arrowhead=crow, arrowtail=none];
+  "rak" -> "rak_penempatan_buku" [label=" 1:N menjadi lokasi", arrowhead=crow, arrowtail=none];
+  "eksemplar" -> "rak_penempatan_buku" [label=" 1:N ditempatkan", arrowhead=crow, arrowtail=none];
+  "member" -> "peminjaman" [label=" 1:N melakukan", arrowhead=crow, arrowtail=none];
+  "petugas" -> "peminjaman" [label=" 1:N memproses", arrowhead=crow, arrowtail=none];
+  "eksemplar" -> "peminjaman" [label=" 1:N dipinjam", arrowhead=crow, arrowtail=none];
+  "peminjaman" -> "denda" [label=" 1:N menghasilkan", arrowhead=crow, arrowtail=none];
+}

@@ -1,0 +1,11 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# MySQL Workbench backup files
+*.mwb.bak
+*.mwb.lock
+
+# Temporary files
+*.tmp
+*.log
